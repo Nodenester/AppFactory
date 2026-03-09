@@ -1,0 +1,26 @@
+{
+  "screens": [
+    {
+      "name": "current",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\01-current.png",
+      "text": "🧹CleanHomeA simple cleaning schedule.\nNo subscriptions. No ads.Get StartedTodayRoomsSettings"
+    },
+    {
+      "name": "Rooms",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\02-rooms.png",
+      "text": "🧹CleanHomeA simple cleaning schedule.\nNo subscriptions. No ads.Get StartedSign in to manage roomsTodayRoomsSettings"
+    },
+    {
+      "name": "Settings",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\03-settings.png",
+      "text": "🧹CleanHomeA simple cleaning schedule.\nNo subscriptions. No ads.Get StartedSign in to manage roomsSettingsNot signed inTodayRoomsSettings"
+    },
+    {
+      "name": "Today",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\04-today.png",
+      "text": "🧹CleanHomeA simple cleaning schedule.\nNo subscriptions. No ads.Get StartedSign in to manage roomsSettingsNot signed inTodayRoomsSettings"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

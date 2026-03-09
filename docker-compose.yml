@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: appfactory-agent
+    volumes:
+      - appfactory-data:/data
+    environment:
+      - ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL:-http://host.docker.internal:9212}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - DATA_DIR=/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    depends_on:
+      - dashboard
+
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: appfactory-dashboard
+    volumes:
+      - appfactory-data:/data
+    environment:
+      - DATA_DIR=/data
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  appfactory-data:
+    driver: local

@@ -1,0 +1,43 @@
+{
+  "proxy": {
+    "baseUrl": "http://localhost:9212",
+    "apiKey": "proxy-local-key"
+  },
+  "models": {
+    "quick": "claude-haiku-4-20250514",
+    "standard": "claude-sonnet-4-20250514",
+    "complex": "claude-opus-4-20250514"
+  },
+  "modelRouting": {
+    "status_check": "quick",
+    "niche_scan": "quick",
+    "chat_response": "standard",
+    "build_screen": "standard",
+    "fix_bug": "standard",
+    "aso_listing": "standard",
+    "architecture": "complex",
+    "debug_complex": "complex"
+  },
+  "supabase": {
+    "accessToken": "",
+    "orgId": ""
+  },
+  "revenuecat": {
+    "apiKey": ""
+  },
+  "ntfy": {
+    "enabled": false,
+    "server": "https://ntfy.sh",
+    "topic": ""
+  },
+  "eas": {
+    "appleApiKeyPath": "",
+    "googleServiceAccountKeyPath": ""
+  },
+  "orchestrator": {
+    "cycleIntervalMinutes": 1,
+    "autoShip": false,
+    "maxAppsInProgress": 2,
+    "dryRun": false
+  }
+}

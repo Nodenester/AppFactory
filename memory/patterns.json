@@ -1,0 +1,54 @@
+{
+  "emotional_design": {
+    "source": "youtube/Du2lkZ_cux8 — Weirdly Addictive Apps",
+    "principle": "Apps that feel alive beat apps that just work. Emotional design is the competitive moat.",
+    "rules": [
+      "Every tap should feel responsive — scale bounce or color pulse on press",
+      "Celebrate small wins — checkmarks, confetti, streak counts, progress rings",
+      "Loading states should use skeleton screens, never spinners",
+      "Lists should stagger-animate in, not appear all at once",
+      "Numbers should count up, not just appear",
+      "Use a mascot or character where it fits the app's personality",
+      "Progress should be visible and animated — bars, rings, streaks",
+      "Empty states should be friendly and encouraging, not blank",
+      "Errors should feel human — empathetic copy, not error codes",
+      "Onboarding should feel premium — smooth transitions, rich visuals"
+    ],
+    "case_studies": {
+      "duolingo": {
+        "what": "Character animations, facial reactions, emotional feedback loops",
+        "result": "DAU 14.2M → 34M+ in 2 years"
+      },
+      "phantom": {
+        "what": "Playful ghost mascot, animations during wallet creation",
+        "result": "#2 utilities app in US App Store"
+      },
+      "revolut": {
+        "what": "Premium onboarding, responsive data viz, trust-building animations",
+        "result": "Market leader in fintech UX"
+      }
+    }
+  },
+  "animation_patterns": {
+    "press_feedback": "Scale to 0.97 on press, bounce back — every tappable element",
+    "fade_in": "opacity 0→1, translateY 10→0, 300ms — screen content on mount",
+    "stagger_list": "Each item delays 50ms more than the previous — lists, grids, cards",
+    "celebrate": "Scale 0→1.2→1 + opacity 0→1, 400ms spring — task complete, achievement",
+    "count_up": "Animate number from 0 to target over 600ms — stats, scores, streaks",
+    "progress_ring": "SVG circle stroke-dashoffset animated — completion percentage",
+    "skeleton": "Animated gradient shimmer on placeholder shapes — loading states",
+    "slide_in": "translateX -20→0 + opacity, 250ms — new content appearing",
+    "shake": "translateX wiggle ±5px, 300ms — validation error on input"
+  },
+  "empty_states": {
+    "principle": "Empty states are the first impression. Make them warm and actionable.",
+    "examples": [
+      "No tasks yet? Show a friendly illustration + 'Add your first task' button",
+      "Empty search? 'Nothing found — try a different search'",
+      "No data yet? 'Start tracking to see your progress here'"
+    ]
+  },
+  "builds": [],
+  "fixes": [],
+  "conventions": []
+}

@@ -1,0 +1,130 @@
+{
+  "screens": [
+    {
+      "name": "landing",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\01-landing.png",
+      "text": "🧹CleanHomeA simple cleaning schedule.\nNo subscriptions. No ads.Get StartedTodayRoomsSettings"
+    },
+    {
+      "name": "login-screen",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\02-login-screen.png",
+      "text": "🧹CleanHomeA simple cleaning schedule.\nNo subscriptions. No ads.Get StartedTodayRoomsSettingsWelcomeSign InCreate Account"
+    },
+    {
+      "name": "after-login",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\03-after-login.png",
+      "text": "🏠No tasks yetGo to the Rooms tab to add\nrooms and cleaning tasks.TodayRoomsSettings"
+    },
+    {
+      "name": "today-empty",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\04-today-empty.png",
+      "text": "🏠No tasks yetGo to the Rooms tab to add\nrooms and cleaning tasks.TodayRoomsSettings"
+    },
+    {
+      "name": "rooms-empty",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\05-rooms-empty.png",
+      "text": "🏠No tasks yetGo to the Rooms tab to add\nrooms and cleaning tasks.Rooms+🏠No rooms yetTap + to add your first roomTodayRoomsSettings"
+    },
+    {
+      "name": "add-room-modal",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\06-add-room-modal.png",
+      "text": "🏠No tasks yetGo to the Rooms tab to add\nrooms and cleaning tasks.Rooms+🏠No rooms yetTap + to add your first roomTodayRoomsSettingsAdd RoomQuick add🍳Kitchen🚿Bathroom🛏️Bedroom🛋️Living Room💻Office🚗Garage👕Laundry🌱GardenOr type a nameAdd RoomCancel"
+    },
+    {
+      "name": "room-preset-selected",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\07-room-preset-selected.png",
+      "text": "🏠No tasks yetGo to the Rooms tab to add\nrooms and cleaning tasks.Rooms+🏠No rooms yetTap + to add your first roomTodayRoomsSettingsAdd RoomQuick add🍳Kitchen🚿Bathroom🛏️Bedroom🛋️Living Room💻Office🚗Garage👕Laundry🌱GardenOr type a nameAdd RoomCancel\n.__expo_fast_refresh {  \n  position: fix"
+    },
+    {
+      "name": "rooms-with-kitchen",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\08-rooms-with-kitchen.png",
+      "text": "🏠No tasks yetGo to the Rooms tab to add\nrooms and cleaning tasks.Rooms+🍳Kitchen0 tasks+ Add taskTodayRoomsSettings"
+    },
+    {
+      "name": "add-task-modal",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\09-add-task-modal.png",
+      "text": "🏠No tasks yetGo to the Rooms tab to add\nrooms and cleaning tasks.Rooms+🍳Kitchen0 tasks+ Add taskTodayRoomsSettingsAdd TaskKitchenHow often?DailyWeeklyEvery 2 weeksMonthlyAdd TaskCancel"
+    },
+    {
+      "name": "task-filled",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\10-task-filled.png",
+      "text": "🏠No tasks yetGo to the Rooms tab to add\nrooms and cleaning tasks.Rooms+🍳Kitchen0 tasks+ Add taskTodayRoomsSettingsAdd TaskKitchenHow often?DailyWeeklyEvery 2 weeksMonthlyAdd TaskCancel"
+    },
+    {
+      "name": "rooms-with-task",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\11-rooms-with-task.png",
+      "text": "🏠No tasks yetGo to the Rooms tab to add\nrooms and cleaning tasks.Rooms+🍳Kitchen1 taskWipe countersweekly+ Add taskTodayRoomsSettings"
+    },
+    {
+      "name": "today-with-tasks",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\12-today-with-tasks.png",
+      "text": "Today1 task to doWipe counters🍳 Kitchen · weeklyOverdueRooms+🍳Kitchen1 taskWipe countersweekly+ Add taskTodayRoomsSettings"
+    },
+    {
+      "name": "settings-authenticated",
+      "screenshot": "E:\\repos\\AppFactory\\apps\\CleanHome\\screenshots\\auth-flow\\13-settings-authenticated.png",
+      "text": "Today1 task to doWipe counters🍳 Kitchen · weeklyOverdueRooms+🍳Kitchen1 taskWipe countersweekly+ Add taskSettingstest@cleanhome.appSign OutTodayRoomsSettings"
+    }
+  ],
+  "errors": [],
+  "steps": [
+    {
+      "name": "Navigate to login",
+      "passed": true
+    },
+    {
+      "name": "Sign in",
+      "passed": true,
+      "detail": "Authenticated successfully"
+    },
+    {
+      "name": "Today screen (authenticated)",
+      "passed": true,
+      "detail": "Shows empty state or task list"
+    },
+    {
+      "name": "Rooms screen",
+      "passed": true,
+      "detail": "Shows rooms view"
+    },
+    {
+      "name": "Open add-room modal",
+      "passed": true
+    },
+    {
+      "name": "Select room preset",
+      "passed": true,
+      "detail": "Kitchen selected"
+    },
+    {
+      "name": "Add room",
+      "passed": true,
+      "detail": "Kitchen room appears in list"
+    },
+    {
+      "name": "Open add-task modal",
+      "passed": true
+    },
+    {
+      "name": "Fill task details",
+      "passed": true,
+      "detail": "\"Wipe counters\" + Weekly"
+    },
+    {
+      "name": "Add task",
+      "passed": true,
+      "detail": "\"Wipe counters\" visible in room"
+    },
+    {
+      "name": "Today shows tasks",
+      "passed": true,
+      "detail": "Tasks visible on Today screen"
+    },
+    {
+      "name": "Settings shows auth",
+      "passed": true,
+      "detail": "User email or sign-out visible"
+    }
+  ],
+  "passed": true
+}

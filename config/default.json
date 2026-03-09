@@ -1,0 +1,43 @@
+{
+  "proxy": {
+    "baseUrl": "http://host.docker.internal:9212",
+    "apiKey": ""
+  },
+  "models": {
+    "quick": "claude-haiku-4-5-20251001",
+    "standard": "claude-sonnet-4-6",
+    "complex": "claude-opus-4-6"
+  },
+  "modelRouting": {
+    "status_check": "quick",
+    "niche_scan": "quick",
+    "chat_response": "standard",
+    "build_screen": "standard",
+    "fix_bug": "standard",
+    "aso_listing": "standard",
+    "architecture": "complex",
+    "debug_complex": "complex"
+  },
+  "supabase": {
+    "accessToken": "",
+    "orgId": ""
+  },
+  "revenuecat": {
+    "apiKey": ""
+  },
+  "ntfy": {
+    "enabled": false,
+    "server": "https://ntfy.sh",
+    "topic": ""
+  },
+  "eas": {
+    "appleApiKeyPath": "",
+    "googleServiceAccountKeyPath": ""
+  },
+  "orchestrator": {
+    "cycleIntervalMinutes": 5,
+    "autoShip": false,
+    "maxAppsInProgress": 2,
+    "dryRun": false
+  }
+}

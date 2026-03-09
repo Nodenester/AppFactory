@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-gray-950">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppFactory Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .pulse-dot { animation: pulse-dot 2s infinite; }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+
+  <!-- Nav -->
+  <nav class="bg-gray-900 border-b border-gray-800 px-6 py-3 flex items-center gap-6">
+    <span class="text-lg font-bold text-white tracking-tight">AppFactory</span>
+    <a href="/" class="text-blue-400 hover:text-blue-300 text-sm font-medium">Home</a>
+    <a href="/apps.html" class="text-gray-400 hover:text-gray-200 text-sm">Apps</a>
+    <a href="/log.html" class="text-gray-400 hover:text-gray-200 text-sm">Agent Log</a>
+    <a href="/settings.html" class="text-gray-400 hover:text-gray-200 text-sm">Settings</a>
+    <a href="/chat.html" class="text-gray-400 hover:text-gray-200 text-sm">Chat</a>
+  </nav>
+
+  <!-- Status Bar -->
+  <div id="status-bar" class="bg-gray-900 border-b border-gray-800 px-6 py-2 flex items-center gap-6 text-sm">
+    <div class="flex items-center gap-2">
+      <span id="state-dot" class="w-2 h-2 rounded-full bg-gray-500 pulse-dot"></span>
+      <span>State: <strong id="agent-state">--</strong></span>
+    </div>
+    <div>Task: <strong id="agent-task">--</strong></div>
+    <div>Uptime: <strong id="agent-uptime">--</strong></div>
+    <div>Cycles: <strong id="agent-cycles">--</strong></div>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-6 py-8">
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div class="bg-gray-800 rounded-lg p-5 border border-gray-700">
+        <div class="text-gray-400 text-sm mb-1">Total Apps</div>
+        <div id="stat-total" class="text-3xl font-bold text-white">--</div>
+      </div>
+      <div class="bg-gray-800 rounded-lg p-5 border border-gray-700">
+        <div class="text-gray-400 text-sm mb-1">Shipped</div>
+        <div id="stat-shipped" class="text-3xl font-bold text-green-400">--</div>
+      </div>
+      <div class="bg-gray-800 rounded-lg p-5 border border-gray-700">
+        <div class="text-gray-400 text-sm mb-1">In Progress</div>
+        <div id="stat-progress" class="text-3xl font-bold text-yellow-400">--</div>
+      </div>
+    </div>
+
+    <!-- Apps Grid -->
+    <h2 class="text-xl font-semibold mb-4">Apps</h2>
+    <div id="apps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="text-gray-500 col-span-full text-center py-12">Loading apps...</div>
+    </div>
+  </main>
+
+  <script>
+    const stateColors = {
+      idle: 'bg-gray-500', scanning: 'bg-blue-500', building: 'bg-yellow-500',
+      testing: 'bg-purple-500', shipping: 'bg-green-500', error: 'bg-red-500',
+      unknown: 'bg-gray-500'
+    };
+
+    function formatUptime(seconds) {
+      if (!seconds || isNaN(seconds)) return '--';
+      const h = Math.floor(seconds / 3600);
+      const m = Math.floor((seconds % 3600) / 60);
+      if (h > 0) return h + 'h ' + m + 'm';
+      return m + 'm';
+    }
+
+    async function fetchStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const s = await res.json();
+        document.getElementById('agent-state').textContent = s.state || 'unknown';
+        document.getElementById('agent-task').textContent = s.task || 'N/A';
+        document.getElementById('agent-uptime').textContent = formatUptime(s.uptime);
+        document.getElementById('agent-cycles').textContent = s.cycles ?? '--';
+        const dot = document.getElementById('state-dot');
+        dot.className = 'w-2 h-2 rounded-full pulse-dot ' + (stateColors[s.state] || stateColors.unknown);
+      } catch {}
+    }
+
+    async function fetchApps() {
+      try {
+        const res = await fetch('/api/apps');
+        const apps = await res.json();
+        const grid = document.getElementById('apps-grid');
+
+        document.getElementById('stat-total').textContent = apps.length;
+        const shipped = apps.filter(a => /shipped|published|live/i.test(a.status)).length;
+        const inProg = apps.filter(a => /progress|building|dev/i.test(a.status)).length;
+        document.getElementById('stat-shipped').textContent = shipped;
+        document.getElementById('stat-progress').textContent = inProg;
+
+        if (apps.length === 0) {
+          grid.innerHTML = '<div class="text-gray-500 col-span-full text-center py-12">No apps yet. The agent will create them automatically.</div>';
+          return;
+        }
+        grid.innerHTML = apps.map(app => {
+          const updated = app.lastModified ? new Date(app.lastModified).toLocaleDateString() : 'N/A';
+          let badge = 'bg-gray-600';
+          if (/shipped|published|live/i.test(app.status)) badge = 'bg-green-600';
+          else if (/progress|building|dev/i.test(app.status)) badge = 'bg-yellow-600';
+          else if (/error|fail/i.test(app.status)) badge = 'bg-red-600';
+          return '<a href="/apps.html?name=' + encodeURIComponent(app.name) + '" class="bg-gray-800 rounded-lg p-5 border border-gray-700 hover:border-gray-500 transition-colors block">' +
+            '<div class="flex items-center justify-between mb-2">' +
+              '<h3 class="font-semibold text-white">' + escapeHtml(app.name) + '</h3>' +
+              '<span class="text-xs px-2 py-0.5 rounded ' + badge + ' text-white">' + escapeHtml(app.status) + '</span>' +
+            '</div>' +
+            (app.description ? '<p class="text-gray-400 text-sm mb-3">' + escapeHtml(app.description) + '</p>' : '') +
+            '<div class="text-gray-500 text-xs">Updated: ' + updated + '</div>' +
+          '</a>';
+        }).join('');
+      } catch {
+        document.getElementById('apps-grid').innerHTML = '<div class="text-red-400 col-span-full text-center py-12">Failed to load apps.</div>';
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    fetchStatus();
+    fetchApps();
+    setInterval(fetchStatus, 5000);
+    setInterval(fetchApps, 30000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "appfactory",
+  "version": "1.0.0",
+  "description": "AI-driven autonomous app factory — discover, build, test, ship",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "scan": "node src/pipeline.js",
+    "discover": "node src/discover.js",
+    "score": "node src/score.js",
+    "analyze": "node src/analyze.js",
+    "orchestrator": "node src/orchestrator.js",
+    "orchestrator:dry": "node src/orchestrator.js --dry-run",
+    "ship": "node src/ship.js",
+    "dashboard": "cd dashboard && node server.js"
+  },
+  "keywords": [
+    "aso",
+    "app-store",
+    "google-play",
+    "keyword-research"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "app-store-scraper": "^0.18.0",
+    "google-play-scraper": "^10.1.2",
+    "playwright": "^1.58.2"
+  }
+}

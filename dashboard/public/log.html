@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-gray-950">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Log - AppFactory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col">
+
+  <!-- Nav -->
+  <nav class="bg-gray-900 border-b border-gray-800 px-6 py-3 flex items-center gap-6">
+    <span class="text-lg font-bold text-white tracking-tight">AppFactory</span>
+    <a href="/" class="text-gray-400 hover:text-gray-200 text-sm">Home</a>
+    <a href="/apps.html" class="text-gray-400 hover:text-gray-200 text-sm">Apps</a>
+    <a href="/log.html" class="text-blue-400 hover:text-blue-300 text-sm font-medium">Agent Log</a>
+    <a href="/settings.html" class="text-gray-400 hover:text-gray-200 text-sm">Settings</a>
+    <a href="/chat.html" class="text-gray-400 hover:text-gray-200 text-sm">Chat</a>
+  </nav>
+
+  <main class="flex-1 flex flex-col max-w-6xl mx-auto w-full px-6 py-6">
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-xl font-semibold">Agent Activity Log</h1>
+      <div class="flex items-center gap-2">
+        <span id="ws-status" class="text-xs text-gray-500">Connecting...</span>
+        <button onclick="clearFilters()" class="text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded">All</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div id="filter-bar" class="flex flex-wrap gap-2 mb-4"></div>
+
+    <!-- Log Stream -->
+    <div id="log-container" class="flex-1 bg-gray-900 rounded-lg border border-gray-800 overflow-y-auto font-mono text-sm" style="max-height: calc(100vh - 220px);">
+      <div id="log-entries" class="p-4 space-y-1"></div>
+    </div>
+  </main>
+
+  <script>
+    const logEntries = document.getElementById('log-entries');
+    const logContainer = document.getElementById('log-container');
+    const filterBar = document.getElementById('filter-bar');
+    const wsStatus = document.getElementById('ws-status');
+    let allEntries = [];
+    let activeFilter = null;
+    let filterType = null; // 'app' or 'action'
+    let knownApps = new Set();
+    let knownActions = new Set();
+
+    function resultColor(result) {
+      if (!result) return 'text-gray-400';
+      const r = result.toLowerCase();
+      if (r === 'success' || r === 'ok' || r === 'passed') return 'text-green-400';
+      if (r === 'error' || r === 'fail' || r === 'failed') return 'text-red-400';
+      if (r === 'warning' || r === 'warn' || r === 'skip' || r === 'skipped') return 'text-yellow-400';
+      return 'text-gray-400';
+    }
+
+    function formatTime(ts) {
+      if (!ts) return '--:--:--';
+      try {
+        const d = new Date(ts);
+        return d.toLocaleTimeString();
+      } catch { return ts; }
+    }
+
+    function renderEntry(entry) {
+      if (entry.raw) {
+        return '<div class="text-gray-500">' + escapeHtml(entry.raw) + '</div>';
+      }
+      const time = formatTime(entry.timestamp || entry.ts);
+      const action = entry.action || entry.type || '--';
+      const app = entry.app || '';
+      const model = entry.model || '';
+      const result = entry.result || entry.status || '';
+      const duration = entry.duration ? entry.duration + 's' : '';
+      const message = entry.message || '';
+      const color = resultColor(result);
+
+      return '<div class="flex gap-3 py-0.5 hover:bg-gray-800/50 rounded px-2 -mx-2">' +
+        '<span class="text-gray-600 shrink-0">' + time + '</span>' +
+        '<span class="text-blue-400 shrink-0 w-24 truncate">' + escapeHtml(action) + '</span>' +
+        (app ? '<span class="text-purple-400 shrink-0 w-28 truncate">' + escapeHtml(app) + '</span>' : '<span class="w-28 shrink-0"></span>') +
+        (model ? '<span class="text-gray-500 shrink-0 w-20 truncate text-xs">' + escapeHtml(model) + '</span>' : '<span class="w-20 shrink-0"></span>') +
+        '<span class="' + color + ' shrink-0 w-16">' + escapeHtml(result) + '</span>' +
+        '<span class="text-gray-500 shrink-0 w-14 text-right">' + duration + '</span>' +
+        (message ? '<span class="text-gray-400 truncate ml-2">' + escapeHtml(message) + '</span>' : '') +
+      '</div>';
+    }
+
+    function updateFilters() {
+      let html = '<span class="text-xs text-gray-500 py-1">Filter:</span>';
+      for (const app of knownApps) {
+        const active = filterType === 'app' && activeFilter === app;
+        const cls = active ? 'bg-purple-600 text-white' : 'bg-gray-800 text-gray-400 hover:bg-gray-700';
+        html += '<button onclick="setFilter(\'app\',\'' + escapeHtml(app) + '\')" class="text-xs px-2 py-1 rounded ' + cls + '">' + escapeHtml(app) + '</button>';
+      }
+      for (const action of knownActions) {
+        const active = filterType === 'action' && activeFilter === action;
+        const cls = active ? 'bg-blue-600 text-white' : 'bg-gray-800 text-gray-400 hover:bg-gray-700';
+        html += '<button onclick="setFilter(\'action\',\'' + escapeHtml(action) + '\')" class="text-xs px-2 py-1 rounded ' + cls + '">' + escapeHtml(action) + '</button>';
+      }
+      filterBar.innerHTML = html;
+    }
+
+    function setFilter(type, value) {
+      if (filterType === type && activeFilter === value) {
+        clearFilters();
+        return;
+      }
+      filterType = type;
+      activeFilter = value;
+      renderAll();
+      updateFilters();
+    }
+
+    function clearFilters() {
+      filterType = null;
+      activeFilter = null;
+      renderAll();
+      updateFilters();
+    }
+
+    function renderAll() {
+      const filtered = allEntries.filter(e => {
+        if (!filterType) return true;
+        if (filterType === 'app') return e.app === activeFilter;
+        if (filterType === 'action') return (e.action || e.type) === activeFilter;
+        return true;
+      });
+      logEntries.innerHTML = filtered.map(renderEntry).join('');
+      scrollToBottom();
+    }
+
+    function addEntry(entry) {
+      allEntries.push(entry);
+      if (entry.app) knownApps.add(entry.app);
+      if (entry.action || entry.type) knownActions.add(entry.action || entry.type);
+
+      const matchesFilter = !filterType ||
+        (filterType === 'app' && entry.app === activeFilter) ||
+        (filterType === 'action' && (entry.action || entry.type) === activeFilter);
+
+      if (matchesFilter) {
+        logEntries.insertAdjacentHTML('beforeend', renderEntry(entry));
+        scrollToBottom();
+      }
+      updateFilters();
+    }
+
+    function scrollToBottom() {
+      logContainer.scrollTop = logContainer.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = String(str);
+      return div.innerHTML;
+    }
+
+    // Load initial history
+    async function loadHistory() {
+      try {
+        const res = await fetch('/api/log');
+        const entries = await res.json();
+        allEntries = entries;
+        entries.forEach(e => {
+          if (e.app) knownApps.add(e.app);
+          if (e.action || e.type) knownActions.add(e.action || e.type);
+        });
+        renderAll();
+        updateFilters();
+      } catch {}
+    }
+
+    // WebSocket
+    let ws;
+    let reconnectTimer;
+
+    function connectWs() {
+      const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      ws = new WebSocket(proto + '//' + location.host);
+
+      ws.onopen = () => {
+        wsStatus.textContent = 'Live';
+        wsStatus.className = 'text-xs text-green-400';
+      };
+
+      ws.onmessage = (event) => {
+        try {
+          const entry = JSON.parse(event.data);
+          addEntry(entry);
+        } catch {}
+      };
+
+      ws.onclose = () => {
+        wsStatus.textContent = 'Disconnected - reconnecting...';
+        wsStatus.className = 'text-xs text-yellow-400';
+        clearTimeout(reconnectTimer);
+        reconnectTimer = setTimeout(connectWs, 3000);
+      };
+
+      ws.onerror = () => {
+        ws.close();
+      };
+    }
+
+    loadHistory();
+    connectWs();
+  </script>
+</body>
+</html>

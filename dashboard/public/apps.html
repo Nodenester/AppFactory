@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-gray-950">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Details - AppFactory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+
+  <!-- Nav -->
+  <nav class="bg-gray-900 border-b border-gray-800 px-6 py-3 flex items-center gap-6">
+    <span class="text-lg font-bold text-white tracking-tight">AppFactory</span>
+    <a href="/" class="text-gray-400 hover:text-gray-200 text-sm">Home</a>
+    <a href="/apps.html" class="text-blue-400 hover:text-blue-300 text-sm font-medium">Apps</a>
+    <a href="/log.html" class="text-gray-400 hover:text-gray-200 text-sm">Agent Log</a>
+    <a href="/settings.html" class="text-gray-400 hover:text-gray-200 text-sm">Settings</a>
+    <a href="/chat.html" class="text-gray-400 hover:text-gray-200 text-sm">Chat</a>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-6 py-8">
+    <a href="/" class="text-blue-400 hover:text-blue-300 text-sm mb-4 inline-block">&larr; Back to Dashboard</a>
+
+    <div id="app-header" class="mb-8">
+      <h1 id="app-name" class="text-3xl font-bold text-white mb-2">Loading...</h1>
+      <div id="app-status" class="text-gray-400"></div>
+    </div>
+
+    <!-- Screenshots -->
+    <section id="screenshots-section" class="mb-8 hidden">
+      <h2 class="text-xl font-semibold mb-4">Screenshots</h2>
+      <div id="screenshots-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- Notes -->
+    <section id="notes-section" class="mb-8">
+      <h2 class="text-xl font-semibold mb-4">Notes</h2>
+      <div id="notes-content" class="bg-gray-800 rounded-lg p-6 border border-gray-700 whitespace-pre-wrap text-sm text-gray-300 font-mono overflow-x-auto">
+        Loading...
+      </div>
+    </section>
+
+    <div id="not-found" class="hidden text-center py-20">
+      <div class="text-gray-400 text-lg mb-4">App not found</div>
+      <a href="/" class="text-blue-400 hover:text-blue-300">Return to Dashboard</a>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden cursor-pointer">
+    <img id="lightbox-img" class="max-w-[90vw] max-h-[90vh] rounded-lg shadow-2xl" />
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const appName = params.get('name');
+
+    if (!appName) {
+      document.getElementById('app-header').classList.add('hidden');
+      document.getElementById('notes-section').classList.add('hidden');
+      document.getElementById('not-found').classList.remove('hidden');
+    } else {
+      loadApp(appName);
+    }
+
+    async function loadApp(name) {
+      try {
+        const res = await fetch('/api/apps/' + encodeURIComponent(name));
+        if (!res.ok) throw new Error('Not found');
+        const app = await res.json();
+
+        document.title = app.name + ' - AppFactory';
+        document.getElementById('app-name').textContent = app.name;
+
+        if (app.notes) {
+          document.getElementById('notes-content').textContent = app.notes;
+          const statusMatch = app.notes.match(/status:\s*(.+)/i) || app.notes.match(/## Status\s*\n(.+)/i);
+          if (statusMatch) {
+            document.getElementById('app-status').textContent = 'Status: ' + statusMatch[1].trim();
+          }
+        } else {
+          document.getElementById('notes-content').textContent = 'No notes available.';
+        }
+
+        if (app.screenshots && app.screenshots.length > 0) {
+          document.getElementById('screenshots-section').classList.remove('hidden');
+          const grid = document.getElementById('screenshots-grid');
+          grid.innerHTML = app.screenshots.map(file => {
+            const src = '/api/screenshots/' + encodeURIComponent(name) + '/' + encodeURIComponent(file);
+            return '<div class="cursor-pointer" onclick="openLightbox(\'' + src + '\')">' +
+              '<img src="' + src + '" alt="' + escapeHtml(file) + '" class="rounded-lg border border-gray-700 hover:border-gray-500 transition-colors w-full h-auto" loading="lazy" />' +
+              '<div class="text-gray-500 text-xs mt-1 truncate">' + escapeHtml(file) + '</div>' +
+            '</div>';
+          }).join('');
+        }
+      } catch {
+        document.getElementById('app-header').classList.add('hidden');
+        document.getElementById('notes-section').classList.add('hidden');
+        document.getElementById('not-found').classList.remove('hidden');
+      }
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    document.getElementById('lightbox').addEventListener('click', () => {
+      document.getElementById('lightbox').classList.add('hidden');
+    });
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-gray-950">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - AppFactory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+
+  <!-- Nav -->
+  <nav class="bg-gray-900 border-b border-gray-800 px-6 py-3 flex items-center gap-6">
+    <span class="text-lg font-bold text-white tracking-tight">AppFactory</span>
+    <a href="/" class="text-gray-400 hover:text-gray-200 text-sm">Home</a>
+    <a href="/apps.html" class="text-gray-400 hover:text-gray-200 text-sm">Apps</a>
+    <a href="/log.html" class="text-gray-400 hover:text-gray-200 text-sm">Agent Log</a>
+    <a href="/settings.html" class="text-blue-400 hover:text-blue-300 text-sm font-medium">Settings</a>
+    <a href="/chat.html" class="text-gray-400 hover:text-gray-200 text-sm">Chat</a>
+  </nav>
+
+  <main class="max-w-3xl mx-auto px-6 py-8">
+    <h1 class="text-xl font-semibold mb-6">Settings</h1>
+
+    <div id="feedback" class="hidden mb-4 px-4 py-2 rounded text-sm"></div>
+
+    <form id="settings-form" class="space-y-8" autocomplete="off">
+
+      <!-- Proxy -->
+      <section>
+        <h2 class="text-lg font-medium mb-3 text-gray-200">Proxy</h2>
+        <div class="bg-gray-800 rounded-lg p-5 border border-gray-700 space-y-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="proxy-baseUrl">Base URL</label>
+            <input type="url" id="proxy-baseUrl" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" placeholder="https://your-proxy.example.com" />
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="proxy-apiKey">API Key</label>
+            <input type="password" id="proxy-apiKey" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" placeholder="sk-..." />
+          </div>
+        </div>
+      </section>
+
+      <!-- Models -->
+      <section>
+        <h2 class="text-lg font-medium mb-3 text-gray-200">Models</h2>
+        <div class="bg-gray-800 rounded-lg p-5 border border-gray-700 space-y-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="models-quick">Quick Model</label>
+            <select id="models-quick" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none">
+              <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5</option>
+              <option value="claude-sonnet-4-6">Claude Sonnet 4.6</option>
+              <option value="claude-opus-4-6">Claude Opus 4.6</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="models-standard">Standard Model</label>
+            <select id="models-standard" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none">
+              <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5</option>
+              <option value="claude-sonnet-4-6" selected>Claude Sonnet 4.6</option>
+              <option value="claude-opus-4-6">Claude Opus 4.6</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="models-complex">Complex Model</label>
+            <select id="models-complex" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none">
+              <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5</option>
+              <option value="claude-sonnet-4-6">Claude Sonnet 4.6</option>
+              <option value="claude-opus-4-6" selected>Claude Opus 4.6</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Supabase -->
+      <section>
+        <h2 class="text-lg font-medium mb-3 text-gray-200">Supabase</h2>
+        <div class="bg-gray-800 rounded-lg p-5 border border-gray-700 space-y-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="supabase-accessToken">Access Token</label>
+            <input type="password" id="supabase-accessToken" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" placeholder="sbp_..." />
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="supabase-orgId">Org ID</label>
+            <input type="text" id="supabase-orgId" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" />
+          </div>
+        </div>
+      </section>
+
+      <!-- RevenueCat -->
+      <section>
+        <h2 class="text-lg font-medium mb-3 text-gray-200">RevenueCat</h2>
+        <div class="bg-gray-800 rounded-lg p-5 border border-gray-700">
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="revenuecat-apiKey">API Key</label>
+            <input type="password" id="revenuecat-apiKey" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" placeholder="sk_..." />
+          </div>
+        </div>
+      </section>
+
+      <!-- ntfy -->
+      <section>
+        <h2 class="text-lg font-medium mb-3 text-gray-200">Phone Notifications (ntfy)</h2>
+        <p class="text-gray-500 text-xs mb-3">Get notified when the agent needs you. Install the <a href="https://ntfy.sh" class="text-blue-400 hover:underline" target="_blank">ntfy app</a> on your phone, pick a secret topic name, subscribe to it in the app, and enter it below.</p>
+        <div class="bg-gray-800 rounded-lg p-5 border border-gray-700 space-y-4">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" id="ntfy-enabled" class="w-4 h-4 bg-gray-900 border-gray-700 rounded" />
+            <label class="text-sm text-gray-400" for="ntfy-enabled">Enable notifications</label>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="ntfy-topic">Topic</label>
+            <input type="text" id="ntfy-topic" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" placeholder="appfactory-nestor-secret123" />
+            <p class="text-gray-600 text-xs mt-1">Make it long and random — anyone who knows it can read your notifications</p>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="ntfy-server">Server</label>
+            <input type="url" id="ntfy-server" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" placeholder="https://ntfy.sh" />
+            <p class="text-gray-600 text-xs mt-1">Default is fine unless you self-host</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- EAS -->
+      <section>
+        <h2 class="text-lg font-medium mb-3 text-gray-200">EAS (Build & Submit)</h2>
+        <div class="bg-gray-800 rounded-lg p-5 border border-gray-700 space-y-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="eas-appleApiKeyPath">Apple API Key Path</label>
+            <input type="text" id="eas-appleApiKeyPath" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" placeholder="/path/to/AuthKey.p8" />
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="eas-googleServiceAccountKeyPath">Google Service Account Key Path</label>
+            <input type="text" id="eas-googleServiceAccountKeyPath" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" placeholder="/path/to/service-account.json" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Orchestrator -->
+      <section>
+        <h2 class="text-lg font-medium mb-3 text-gray-200">Orchestrator</h2>
+        <div class="bg-gray-800 rounded-lg p-5 border border-gray-700 space-y-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="orchestrator-cycleInterval">Cycle Interval (minutes)</label>
+            <input type="number" id="orchestrator-cycleInterval" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" min="1" value="30" />
+          </div>
+          <div class="flex items-center gap-3">
+            <input type="checkbox" id="orchestrator-autoShip" class="w-4 h-4 bg-gray-900 border-gray-700 rounded" />
+            <label class="text-sm text-gray-400" for="orchestrator-autoShip">Auto-ship (submit to stores automatically)</label>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1" for="orchestrator-maxAppsInProgress">Max Apps In Progress</label>
+            <input type="number" id="orchestrator-maxAppsInProgress" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none" min="1" value="3" />
+          </div>
+          <div class="flex items-center gap-3">
+            <input type="checkbox" id="orchestrator-dryRun" class="w-4 h-4 bg-gray-900 border-gray-700 rounded" />
+            <label class="text-sm text-gray-400" for="orchestrator-dryRun">Dry Run (simulate without executing)</label>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex items-center gap-4">
+        <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded font-medium text-sm transition-colors">Save Settings</button>
+        <span id="save-spinner" class="hidden text-gray-400 text-sm">Saving...</span>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const fieldMap = {
+      'proxy.baseUrl': 'proxy-baseUrl',
+      'proxy.apiKey': 'proxy-apiKey',
+      'models.quick': 'models-quick',
+      'models.standard': 'models-standard',
+      'models.complex': 'models-complex',
+      'supabase.accessToken': 'supabase-accessToken',
+      'supabase.orgId': 'supabase-orgId',
+      'revenuecat.apiKey': 'revenuecat-apiKey',
+      'ntfy.enabled': 'ntfy-enabled',
+      'ntfy.topic': 'ntfy-topic',
+      'ntfy.server': 'ntfy-server',
+      'eas.appleApiKeyPath': 'eas-appleApiKeyPath',
+      'eas.googleServiceAccountKeyPath': 'eas-googleServiceAccountKeyPath',
+      'orchestrator.cycleInterval': 'orchestrator-cycleInterval',
+      'orchestrator.autoShip': 'orchestrator-autoShip',
+      'orchestrator.maxAppsInProgress': 'orchestrator-maxAppsInProgress',
+      'orchestrator.dryRun': 'orchestrator-dryRun'
+    };
+
+    function getNestedValue(obj, path) {
+      return path.split('.').reduce((o, k) => (o && o[k] !== undefined) ? o[k] : null, obj);
+    }
+
+    function setNestedValue(obj, path, value) {
+      const keys = path.split('.');
+      let current = obj;
+      for (let i = 0; i < keys.length - 1; i++) {
+        if (!current[keys[i]] || typeof current[keys[i]] !== 'object') current[keys[i]] = {};
+        current = current[keys[i]];
+      }
+      current[keys[keys.length - 1]] = value;
+    }
+
+    async function loadConfig() {
+      try {
+        const res = await fetch('/api/config');
+        const config = await res.json();
+        for (const [path, elId] of Object.entries(fieldMap)) {
+          const el = document.getElementById(elId);
+          const val = getNestedValue(config, path);
+          if (val === null || val === undefined) continue;
+          if (el.type === 'checkbox') {
+            el.checked = !!val;
+          } else {
+            el.value = val;
+          }
+        }
+      } catch {}
+    }
+
+    function showFeedback(message, isError) {
+      const fb = document.getElementById('feedback');
+      fb.textContent = message;
+      fb.className = 'mb-4 px-4 py-2 rounded text-sm ' +
+        (isError ? 'bg-red-900/50 text-red-300 border border-red-800' : 'bg-green-900/50 text-green-300 border border-green-800');
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 4000);
+    }
+
+    document.getElementById('settings-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const spinner = document.getElementById('save-spinner');
+      spinner.classList.remove('hidden');
+
+      const config = {};
+      for (const [path, elId] of Object.entries(fieldMap)) {
+        const el = document.getElementById(elId);
+        let val;
+        if (el.type === 'checkbox') {
+          val = el.checked;
+        } else if (el.type === 'number') {
+          val = Number(el.value);
+        } else {
+          val = el.value;
+        }
+        setNestedValue(config, path, val);
+      }
+
+      try {
+        const res = await fetch('/api/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(config)
+        });
+        const result = await res.json();
+        if (result.ok) {
+          showFeedback('Settings saved successfully.', false);
+        } else {
+          showFeedback('Error: ' + (result.error || 'Unknown error'), true);
+        }
+      } catch (err) {
+        showFeedback('Failed to save: ' + err.message, true);
+      } finally {
+        spinner.classList.add('hidden');
+      }
+    });
+
+    loadConfig();
+  </script>
+</body>
+</html>
